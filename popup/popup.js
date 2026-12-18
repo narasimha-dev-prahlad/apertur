@@ -33,10 +33,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   const checkClickRipple = document.getElementById('checkClickRipple');
   const checkFloatingDock = document.getElementById('checkFloatingDock');
   const checkCountdown = document.getElementById('checkCountdown');
-  const btnQuickScreenshot = document.getElementById('btnQuickScreenshot');
   const quickSnapText = document.getElementById('quickSnapText');
-  const screenshotMenu = document.getElementById('screenshotMenu');
-  const btnCloseScreenshotMenu = document.getElementById('btnCloseScreenshotMenu');
   const btnSnapVisible = document.getElementById('btnSnapVisible');
   const btnSnapArea = document.getElementById('btnSnapArea');
   const btnSnapFull = document.getElementById('btnSnapFull');
@@ -356,27 +353,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
   }
 
-  // Screenshot Menu Toggle
-  if (btnQuickScreenshot && screenshotMenu) {
-    btnQuickScreenshot.addEventListener('click', (e) => {
-      e.stopPropagation();
-      screenshotMenu.classList.toggle('hidden');
-    });
-  }
-
-  if (btnCloseScreenshotMenu && screenshotMenu) {
-    btnCloseScreenshotMenu.addEventListener('click', (e) => {
-      e.stopPropagation();
-      screenshotMenu.classList.add('hidden');
-    });
-  }
-
-  document.addEventListener('click', (e) => {
-    if (!screenshotMenu || screenshotMenu.classList.contains('hidden')) return;
-    if (e.target.closest('#screenshotMenu') || e.target.closest('#btnQuickScreenshot')) return;
-    screenshotMenu.classList.add('hidden');
-  });
-
   async function getActiveBrowserTab() {
     const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
     if (!tab || !tab.id) {
@@ -401,7 +377,6 @@ document.addEventListener('DOMContentLoaded', async () => {
   // Action 1: Visible Area
   if (btnSnapVisible) {
     btnSnapVisible.addEventListener('click', async () => {
-      if (screenshotMenu) screenshotMenu.classList.add('hidden');
       if (quickSnapText) quickSnapText.textContent = 'Saving...';
       const autoCopy = checkAutoCopyClipboard ? checkAutoCopyClipboard.checked : true;
 
@@ -410,7 +385,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         chrome.tabs.captureVisibleTab(null, { format: 'png' }, async (dataUrl) => {
           if (chrome.runtime.lastError || !dataUrl) {
-            if (quickSnapText) quickSnapText.textContent = 'Screenshot ▾';
+            if (quickSnapText) quickSnapText.textContent = '';
             showError(chrome.runtime.lastError?.message || 'Could not capture tab screenshot.');
             return;
           }
@@ -458,11 +433,11 @@ document.addEventListener('DOMContentLoaded', async () => {
             quickSnapText.textContent = copied ? 'Copied & Saved!' : 'Saved PNG!';
           }
           setTimeout(() => {
-            if (quickSnapText) quickSnapText.textContent = 'Screenshot ▾';
+            if (quickSnapText) quickSnapText.textContent = '';
           }, 1600);
         });
       } catch (err) {
-        if (quickSnapText) quickSnapText.textContent = 'Screenshot ▾';
+        if (quickSnapText) quickSnapText.textContent = '';
         showError(err.message);
       }
     });
@@ -471,7 +446,6 @@ document.addEventListener('DOMContentLoaded', async () => {
   // Action 2: Selected Area (Snip)
   if (btnSnapArea) {
     btnSnapArea.addEventListener('click', async () => {
-      if (screenshotMenu) screenshotMenu.classList.add('hidden');
       const autoCopy = checkAutoCopyClipboard ? checkAutoCopyClipboard.checked : true;
 
       try {
@@ -504,7 +478,6 @@ document.addEventListener('DOMContentLoaded', async () => {
   // Action 3: Full Webpage (Scrolling)
   if (btnSnapFull) {
     btnSnapFull.addEventListener('click', async () => {
-      if (screenshotMenu) screenshotMenu.classList.add('hidden');
       const autoCopy = checkAutoCopyClipboard ? checkAutoCopyClipboard.checked : true;
 
       try {

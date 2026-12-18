@@ -11,9 +11,11 @@ assert(manifest.commands.capture_selected, 'capture_selected command missing');
 assert(manifest.commands.capture_full, 'capture_full command missing');
 console.log('✓ Manifest commands and permissions verified');
 
-// 2. Verify popup.html contains screenshot menu
+// 2. Verify popup.html contains screenshot action row (no header dropdown)
 const popupHtml = fs.readFileSync('popup/popup.html', 'utf8');
-assert(popupHtml.includes('id="screenshotMenu"'), 'screenshotMenu missing in popup.html');
+assert(!popupHtml.includes('id="btnQuickScreenshot"'), 'header Screenshot dropdown button should be removed');
+assert(!popupHtml.includes('id="screenshotMenu"'), 'screenshot dropdown menu should be removed');
+assert(popupHtml.includes('class="ss-row"'), 'screenshot action row missing in popup.html');
 assert(popupHtml.includes('id="btnSnapVisible"'), 'btnSnapVisible missing in popup.html');
 assert(popupHtml.includes('id="btnSnapArea"'), 'btnSnapArea missing in popup.html');
 assert(popupHtml.includes('id="btnSnapFull"'), 'btnSnapFull missing in popup.html');
@@ -63,7 +65,8 @@ assert(contentCss.includes('.__apertur_toast__'), 'toast CSS missing');
 assert(contentCss.includes('#__apertur_fullpage_progress__'), 'fullpage progress CSS missing');
 
 const popupCss = fs.readFileSync('popup/popup.css', 'utf8');
-assert(popupCss.includes('.screenshot-dropdown'), 'screenshot dropdown CSS missing');
+assert(popupCss.includes('.ss-row'), 'screenshot action row CSS missing');
+assert(!popupCss.includes('.screenshot-dropdown'), 'old screenshot dropdown CSS should be removed');
 
 const previewCss = fs.readFileSync('preview/preview.css', 'utf8');
 assert(previewCss.includes('.media-filter-bar'), 'media-filter-bar CSS missing');

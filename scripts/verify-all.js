@@ -78,22 +78,19 @@ async function run() {
     });
     console.log('Mic drawer opened state:', micDrawerAfter);
 
-    // 3. Test Screenshot Menu dropdown
-    console.log('\n--- Test 3: Screenshot Menu Dropdown ---');
-    await popupPage.click('#btnQuickScreenshot');
-    const isMenuVisible = await popupPage.evaluate(() => {
-      const menu = document.getElementById('screenshotMenu');
-      return menu && !menu.classList.contains('hidden') && window.getComputedStyle(menu).display !== 'none';
+    // 3. Test Screenshot action row (no header dropdown)
+    console.log('\n--- Test 3: Screenshot Action Row ---');
+    const ssRow = await popupPage.evaluate(() => {
+      const ids = ['btnSnapArea', 'btnSnapVisible', 'btnSnapFull'];
+      const rects = ids.map((id) => document.getElementById(id)?.getBoundingClientRect());
+      return {
+        headerButtonGone: !document.getElementById('btnQuickScreenshot'),
+        allVisible: rects.every((r) => r && r.width > 0 && window.getComputedStyle(document.querySelector('.ss-row')).display !== 'none'),
+        leftToRightOrder: rects[0].x < rects[1].x && rects[1].x < rects[2].x,
+        sameRow: Math.abs(rects[0].y - rects[2].y) < 2
+      };
     });
-    console.log('Screenshot menu opened:', isMenuVisible);
-
-    // Click outside to close
-    await popupPage.click('.app-header');
-    const isMenuClosed = await popupPage.evaluate(() => {
-      const menu = document.getElementById('screenshotMenu');
-      return menu && menu.classList.contains('hidden');
-    });
-    console.log('Screenshot menu closed on outside click:', isMenuClosed);
+    console.log('Screenshot row state:', ssRow);
 
     // 4. Test Preview Page (Gallery & Modal)
     console.log('\n--- Test 4: Media Library & Annotation Studio ---');
