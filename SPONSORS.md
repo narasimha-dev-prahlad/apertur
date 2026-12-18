@@ -2,11 +2,11 @@
 
 <div align="center">
   <p>
-    <a href="https://www.patreon.com/tahsinsoyak"><img src="https://img.shields.io/badge/Patreon-Support%20Creator-FF424D?style=for-the-badge&logo=patreon&logoColor=white" alt="Support on Patreon" /></a>
+    <a href="https://www.patreon.com/tahsinsoyak">Support on Patreon</a>
     &nbsp;
-    <a href="https://github.com/tahsinsoyak/apertur"><img src="https://img.shields.io/badge/GitHub-Star%20Repo-181717?style=for-the-badge&logo=github&logoColor=white" alt="Star on GitHub" /></a>
+    <a href="https://github.com/tahsinsoyak/apertur">Star on GitHub</a>
     &nbsp;
-    <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-10b981?style=for-the-badge" alt="MIT License" /></a>
+    <a href="LICENSE">MIT License</a>
   </p>
 
   <p>

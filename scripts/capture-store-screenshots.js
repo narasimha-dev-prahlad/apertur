@@ -18,7 +18,6 @@ function fileUrl(relPath) {
 }
 
 const SHARED_FRAME_CSS = `
-  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@600;700;800&display=swap');
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
     width: 1280px !important;

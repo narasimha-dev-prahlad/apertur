@@ -73,4 +73,19 @@ assert(previewCss.includes('.media-filter-bar'), 'media-filter-bar CSS missing')
 assert(previewCss.includes('.image-viewer-modal'), 'image-viewer-modal CSS missing');
 console.log('✓ All CSS styles verified');
 
+// 8. No remote-loaded resources (badges, webfonts, remote src/url) in scanned sources
+const remoteLoad = /(@import\s+url\(|url\(\s*['"]?https?:|src\s*=\s*["']https?:|img\.shields\.io|fonts\.googleapis|fonts\.gstatic)/i;
+const scanned = [
+  'README.md', 'SPONSORS.md',
+  'background/background.js', 'content/content.js', 'content/content.css',
+  'popup/popup.html', 'popup/popup.js', 'popup/popup.css',
+  'offscreen/offscreen.html', 'offscreen/offscreen.js',
+  'preview/preview.html', 'preview/preview.js', 'preview/preview.css',
+  'landing/index.html', 'landing/sponsor.html', 'landing/privacy.html',
+  'landing/landing.css', 'landing/landing.js', 'utils/db.js',
+  'scripts/capture-store-screenshots.js'
+];
+for (const f of scanned) assert(!remoteLoad.test(fs.readFileSync(f, 'utf8')), `remote-loaded resource in ${f}`);
+console.log('✓ No remote-loaded resources in scanned sources');
+
 console.log('\n🌟 ALL TESTS PASSED SUCCESSFULLY! 🌟\n');

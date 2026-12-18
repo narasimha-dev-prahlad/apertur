@@ -4,17 +4,17 @@
   <p><strong>Free, Open-Source 1080p 60 FPS Screen Recorder &amp; Lossless Screenshot Suite for Chrome</strong></p>
 
   <p>
-    <a href="https://github.com/tahsinsoyak/apertur/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-10b981?style=for-the-badge" alt="MIT License" /></a>
+    <a href="https://github.com/tahsinsoyak/apertur/blob/main/LICENSE">MIT License</a>
     &nbsp;
-    <a href="manifest.json"><img src="https://img.shields.io/badge/Manifest-V3-0284c7?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Manifest V3" /></a>
+    <a href="manifest.json">Manifest V3</a>
     &nbsp;
-    <a href="https://github.com/tahsinsoyak/apertur/releases/latest"><img src="https://img.shields.io/badge/Release-v2.1.0-8b5cf6?style=for-the-badge" alt="Latest Release" /></a>
+    <a href="https://github.com/tahsinsoyak/apertur/releases/latest">Release v2.1.0</a>
     &nbsp;
-    <a href="https://github.com/tahsinsoyak/apertur/stargazers"><img src="https://img.shields.io/github/stars/tahsinsoyak/apertur?style=for-the-badge&logo=github&color=181717" alt="GitHub Stars" /></a>
+    <a href="https://github.com/tahsinsoyak/apertur/stargazers">GitHub Stars</a>
     &nbsp;
-    <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-10b981?style=for-the-badge" alt="PRs Welcome" /></a>
+    <a href="CONTRIBUTING.md">PRs Welcome</a>
     &nbsp;
-    <a href="https://www.patreon.com/tahsinsoyak"><img src="https://img.shields.io/badge/Patreon-Support%20Creator-FF424D?style=for-the-badge&logo=patreon&logoColor=white" alt="Support on Patreon" /></a>
+    <a href="https://www.patreon.com/tahsinsoyak">Support on Patreon</a>
   </p>
 
   <p>
@@ -179,8 +179,6 @@ Contributions are welcome! Please check our community guidelines:
 Apertur is built and maintained as a completely free, open-source project by **[Tahsin Soyak](https://github.com/tahsinsoyak)** under the MIT license.
 
 There are zero cloud subscriptions, zero paywalls, and zero watermarks. If Apertur has saved you or your team from paying $15 to $29 per month for proprietary screen recorders, please consider supporting ongoing development:
-
-[![Support on Patreon](https://img.shields.io/badge/Patreon-Support%20on%20Patreon-FF424D?style=for-the-badge&logo=patreon&logoColor=white)](https://www.patreon.com/tahsinsoyak)
 
 - **Patreon**: [patreon.com/tahsinsoyak](https://www.patreon.com/tahsinsoyak)
 - **Dedicated Sponsor Page**: [Online Sponsor Page](https://tahsinsoyak.github.io/apertur/sponsor.html)
